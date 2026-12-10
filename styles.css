@@ -1,0 +1,824 @@
+/* ==========================================================================
+   Amb. Vivien E. Abara — Personal Portfolio
+   Editorial design system. Colours, type and spacing are CSS variables —
+   change them here and the whole site updates.
+   ========================================================================== */
+
+:root {
+  /* Colour */
+  --color-primary: #173B70;
+  --color-secondary: #2864A5;
+  --color-pale: #EAF1F8;
+  --color-bg: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-text: #273444;
+  --color-text-muted: #5B6677;
+  --color-accent: #D6B77A;
+  --color-border: #DDE4ED;
+
+  /* Type */
+  --font-serif: "Fraunces", "Iowan Old Style", "Georgia", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: 2.1rem;
+  --step-4: 2.75rem;
+  --step-5: 3.5rem;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.75rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+  --space-2xl: 7rem;
+
+  /* Layout */
+  --content-width: 1140px;
+  --measure: 62ch;
+  --radius: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Reset ------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1.2;
+  margin: 0 0 var(--space-sm);
+}
+p { margin: 0 0 var(--space-sm); max-width: var(--measure); color: var(--color-text); }
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+section { padding: var(--space-2xl) 0; }
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: var(--color-primary);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .work-slideshow img { animation: none !important; }
+}
+
+/* ---- Scroll reveal ---------------------------------------------------------
+   Progressive enhancement: elements only animate once script.js has added
+   "js-ready" to <html>. Without JS (or with it disabled) everything is
+   visible immediately — nothing depends on the animation to be readable.
+----------------------------------------------------------------------------*/
+html.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+html.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+html.js-ready .reveal-stagger.is-visible { transition-delay: var(--reveal-delay, 0s); }
+
+/* ---- Eyebrow / kicker --------------------------------------------------- */
+.kicker {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  margin-bottom: var(--space-xs);
+  letter-spacing: 0.02em;
+}
+
+/* ---- Header / nav -------------------------------------------------------*/
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 248, 250, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.5rem;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+.nav-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.nav-name span { color: var(--color-secondary); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 400; display: block; margin-top: 2px; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.nav-links a {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  transition: color 0.25s ease, background-color 0.3s ease, font-weight 0.2s ease;
+}
+.nav-links a:hover {
+  color: var(--color-primary);
+  background: var(--color-pale);
+}
+.nav-links a[aria-current="true"] {
+  color: var(--color-primary);
+  background: var(--color-pale);
+  font-weight: 600;
+}
+
+.nav-cta {
+  background: var(--color-secondary);
+  color: white !important;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  border-bottom: none !important;
+  box-shadow: 0 4px 14px rgba(40, 100, 165, 0.35);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+.nav-cta:hover {
+  background: var(--color-primary);
+  box-shadow: 0 6px 20px rgba(23, 59, 112, 0.4);
+  transform: translateY(-1px);
+}
+.nav-cta:active { transform: translateY(0); }
+
+/* .nav-links a:hover / a[aria-current="true"] below also match .nav-cta
+   (it's one of the links in that list) and would otherwise flip its
+   background to the pale hover colour while its text stays white —
+   unreadable. This wins on specificity and keeps it a solid, legible pill
+   in every state: resting, hovered, pressed, or as the active section. */
+.nav-links a.nav-cta:hover,
+.nav-links a.nav-cta:active,
+.nav-links a.nav-cta[aria-current="true"] {
+  background: var(--color-primary);
+  color: white !important;
+  box-shadow: 0 6px 20px rgba(23, 59, 112, 0.4);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 1px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---- Buttons ------------------------------------------------------------*/
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  transition: background 0.3s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease),
+              transform 0.25s var(--ease), box-shadow 0.3s var(--ease);
+  will-change: transform;
+}
+.btn:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(23, 59, 112, 0.22);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(23, 59, 112, 0.18);
+  transition-duration: 0.08s;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn-outline:hover { background: var(--color-primary); color: white; }
+.btn-outline-white { background: transparent; color: white; border-color: rgba(255,255,255,0.6); }
+.btn-outline-white:hover {
+  background: white;
+  color: var(--color-primary);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ---- Image placeholders --------------------------------------------------
+   Used anywhere a real photograph is expected but not yet supplied.
+   Swap the surrounding <div class="img-placeholder"> for a real <img>
+   with the same class/aspect-ratio wrapper when a photo is ready.
+---------------------------------------------------------------------------*/
+.img-placeholder {
+  position: relative;
+  width: 100%;
+  background: var(--color-pale);
+  border: 1px dashed var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--color-secondary);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.img-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, rgba(40,100,165,0.07) 0 2px, transparent 2px 14px);
+  transition: transform 0.5s ease;
+}
+.work-item:hover .img-placeholder,
+.hero-image-wrap:hover .img-placeholder,
+.about-image:hover .img-placeholder {
+  background: #E1EBF6;
+  border-color: var(--color-primary);
+}
+.work-item:hover .img-placeholder::before,
+.hero-image-wrap:hover .img-placeholder::before,
+.about-image:hover .img-placeholder::before {
+  transform: scale(1.06);
+}
+/* Once real photos replace the placeholder divs with <img>, this gives them
+   the same gentle zoom on hover. */
+.img-placeholder img,
+a:hover > img,
+.work-item:hover img,
+.hero-image-wrap:hover img,
+.about-image:hover img {
+  transition: transform 0.5s ease;
+}
+.img-placeholder .label {
+  position: relative;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  max-width: 85%;
+}
+.img-placeholder .label strong {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+  text-transform: none;
+}
+.ratio-portrait { aspect-ratio: 4 / 5; }
+.ratio-wide { aspect-ratio: 16 / 9; }
+.ratio-square { aspect-ratio: 1 / 1; }
+
+/* When a placeholder <div> is swapped for a real <img> with the same ratio
+   class, this fills the box the same way the placeholder did. */
+img.ratio-portrait,
+img.ratio-wide,
+img.ratio-square {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: var(--radius);
+}
+
+.lightbox-trigger { cursor: zoom-in; }
+
+.work-slideshow {
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-radius: 16px;
+  box-shadow: 0 0 36px rgba(214, 183, 122, 0.12), 0 18px 40px rgba(23, 59, 112, 0.14);
+  transition: box-shadow 0.3s var(--ease), height 0.5s var(--ease);
+}
+.work-slideshow:hover {
+  box-shadow: 0 0 48px rgba(214, 183, 122, 0.22), 0 20px 46px rgba(23, 59, 112, 0.18);
+}
+.work-slideshow img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  animation: workSlideZoom 7s ease-in-out infinite alternate;
+}
+.work-slideshow img.is-active { opacity: 1; }
+
+
+@keyframes workSlideZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 42, 82, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease);
+}
+.lightbox-overlay.is-open { opacity: 1; visibility: visible; }
+.lightbox-overlay[hidden] { display: none; }
+.lightbox-overlay img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s var(--ease);
+}
+.lightbox-close:hover,
+.lightbox-nav:hover { background: rgba(255, 255, 255, 0.3); }
+.lightbox-close {
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+}
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  font-size: 1.5rem;
+}
+.lightbox-nav.prev { left: 1.5rem; }
+.lightbox-nav.next { right: 1.5rem; }
+.lightbox-nav[hidden] { display: none; }
+
+/* ---- Hero -----------------------------------------------------------------*/
+.hero {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+}
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+.hero h1 {
+  font-size: var(--step-5);
+  margin-bottom: var(--space-md);
+}
+.hero-role {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  max-width: 42ch;
+}
+.hero-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-top: var(--space-lg);
+}
+.hero-note {
+  margin-top: var(--space-md);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  max-width: 44ch;
+}
+
+/* ---- About ----------------------------------------------------------------*/
+.about .container {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+.about-copy h2 { font-size: var(--step-4); }
+.about-copy p { max-width: none; }
+
+/* ---- Biography layout: lede, focus tags, experience, affiliation ------- */
+.about-lede {
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.about-focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+.about-focus-tags li {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-pale);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.2s var(--ease);
+}
+.about-focus-tags li:hover {
+  background: var(--color-secondary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.about-block { margin-bottom: var(--space-lg); }
+.about-block h3 {
+  font-size: var(--step-1);
+  margin-bottom: 0.6rem;
+}
+.about-block p { font-size: 0.97rem; }
+.about-block p:last-child { margin-bottom: 0; }
+
+.about-affiliation {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-left-color 0.25s var(--ease);
+}
+.about-affiliation:hover,
+.about-affiliation:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(23, 59, 112, 0.12);
+  border-left-color: var(--color-secondary);
+}
+.about-affiliation-label {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--color-secondary);
+  margin-bottom: 0.35rem;
+}
+.about-affiliation h3 {
+  font-size: var(--step-1);
+  margin-bottom: 0.2rem;
+}
+.about-affiliation p {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.about-closing {
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+/* ---- Advocacy areas ---------------------------------------------------- */
+.advocacy { background: var(--color-surface); }
+.advocacy-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg) var(--space-xl);
+  margin-top: var(--space-lg);
+}
+.advocacy-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-top-color 0.25s ease;
+}
+.advocacy-item:hover,
+.advocacy-item:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(23, 59, 112, 0.14);
+  border-top-color: var(--color-secondary);
+}
+.advocacy-item h3 { font-size: var(--step-1); margin-bottom: 0.4rem; }
+.advocacy-item p { font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 0; }
+
+/* ---- Selected work ------------------------------------------------------*/
+.work-list {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+}
+.work-item {
+  display: grid;
+  grid-template-columns: 0.9fr 1.6fr;
+  gap: var(--space-lg);
+  align-items: start;
+  position: relative;
+  margin: 0 calc(var(--space-sm) * -1) var(--space-sm);
+  padding: var(--space-lg) var(--space-sm);
+  border-radius: var(--radius);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.work-meta { font-size: 0.85rem; color: var(--color-secondary); margin-bottom: 0.3rem; }
+.work-item h3 {
+  font-size: var(--step-2);
+  transition: color 0.25s ease;
+}
+.work-copy { color: var(--color-text-muted); }
+.work-involvement {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-top: 0.75rem;
+}
+
+.work-tagline {
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-top: -0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.work-year {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  background: var(--color-pale);
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.work-involvement strong { color: var(--color-primary); font-weight: 600; }
+
+/* Hover/focus turns the whole entry into a soft, rounded container rather
+   than drawing a line — a quiet lift, a pale fill, and the title warming
+   toward the secondary blue. */
+.work-item:hover,
+.work-item:focus-within {
+  background: var(--color-pale);
+  box-shadow: 0 16px 32px rgba(23, 59, 112, 0.1);
+}
+.work-item:hover h3,
+.work-item:focus-within h3 {
+  color: var(--color-secondary);
+}
+
+/* ---- Leadership & affiliations ------------------------------------------*/
+.leadership { background: var(--color-surface); }
+.leadership-list { margin-top: var(--space-lg); display: grid; gap: var(--space-md); }
+.leadership-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-md);
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-left-color 0.25s ease;
+}
+.leadership-row:hover,
+.leadership-row:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(23, 59, 112, 0.12);
+  border-left-color: var(--color-secondary);
+}
+.leadership-role { font-weight: 600; color: var(--color-primary); }
+.leadership-org { color: var(--color-text-muted); font-size: 0.95rem; }
+
+/* ---- Publications (hidden until verified) --------------------------------*/
+.publications[hidden] { display: none; }
+/* ---- Contact --------------------------------------------------------------*/
+.contact {
+  background: linear-gradient(135deg, #0F2A52 0%, var(--color-primary) 45%, var(--color-secondary) 150%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 55%;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle, rgba(214, 183, 122, 0.18), transparent 70%);
+  pointer-events: none;
+}
+.contact .container { position: relative; }
+.contact h2 { color: white; }
+.contact p { color: #D7E2F2; }
+.contact-grid {
+  margin-top: var(--space-lg);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+.contact-card {
+  padding-top: var(--space-sm);
+}
+.contact-card h3 { color: white; font-size: var(--step-1); }
+.contact-card a, .contact-card span {
+  display: inline-block;
+  color: var(--color-accent);
+  margin-top: 0.3rem;
+  transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.contact-card a:hover {
+  color: #E9D4A3;
+  transform: translateX(3px);
+  text-shadow: 0 0 14px rgba(214, 183, 122, 0.45);
+}
+.contact-actions { margin-top: var(--space-lg); display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+
+/* ---- Footer ---------------------------------------------------------------*/
+.site-footer {
+  background: #0F2A52;
+  color: #A9BEDD;
+  text-align: center;
+  padding: var(--space-lg) 1.5rem;
+  font-size: 0.85rem;
+}
+.site-footer p {
+  margin: 0;
+  color: inherit;
+  max-width: none;
+}
+
+/* ---- Responsive ------------------------------------------------------------*/
+@media (max-width: 900px) {
+  .hero .container,
+  .about .container {
+    grid-template-columns: 1fr;
+  }
+  .hero-image-wrap { order: -1; }
+  .advocacy-list { grid-template-columns: 1fr; }
+  .work-item { grid-template-columns: 1fr; }
+  .leadership-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+
+  /* Nav switches to the hamburger here rather than at 760px — "Selected Work"
+     is the long link that was starting to wrap/crowd the others before the
+     layout had otherwise dropped to a single column anyway. */
+  .menu-toggle { display: flex; }
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: 0 1.5rem;
+    border-bottom: 1px solid transparent;
+    display: flex;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: max-height 0.35s ease, opacity 0.25s ease,
+                transform 0.3s ease, padding 0.35s ease, border-color 0.35s ease;
+  }
+  .nav-links.is-open {
+    max-height: 60vh;
+    opacity: 1;
+    transform: translateY(0);
+    padding: var(--space-md) 1.5rem var(--space-lg);
+    border-bottom-color: var(--color-border);
+  }
+  .nav-cta { margin-top: 0.4rem; }
+}
+
+@media (max-width: 760px) {
+  .hero h1 { font-size: var(--step-4); }
+  section { padding: var(--space-xl) 0; }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 1.5rem;
+    transform: none;
+  }
+}
+
+
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-primary);
+  color: white;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(23, 59, 112, 0.3);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), background-color 0.2s var(--ease);
+  z-index: 500;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top:hover { background: var(--color-secondary); }
+
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  transform: translate(-50%, 12px);
+  background: var(--color-primary);
+  color: white;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  box-shadow: 0 14px 32px rgba(23, 59, 112, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  z-index: 1100;
+  max-width: 90vw;
+  text-align: center;
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
